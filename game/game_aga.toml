@@ -1,0 +1,140 @@
+# game_aga.toml - Zool 2 AGA (A1200, two IPF floppies, original release)
+#
+# The image comes from game/z2_media.c (tools/z2_image.c for the build): the executable `z2` of disk 1, its RNC
+# hunks unpacked and relocated from $10000 (code $10000, data $31000, bss $75000) in 2 MB, vectors SSP $FF00,
+# PC $10000.  The operating system (exec, dos, graphics, input.device) is faked by game/z2_os.c.
+
+[game]
+output_prefix = "z2"
+discovery_files = ["discovered_aga.toml"]
+
+[ram_layout]
+game_mode      = 0x000000
+vint_runcount  = 0x000000
+vint_routine   = 0x000000
+plc_pending    = 0x000000
+initial_ssp    = 0x00FF00
+vbla_stack     = 0x00FF00
+intr_stack     = 0x00FF00
+player_object  = 0x000000
+level_modes    = []
+
+# Hooks (kind = "game_hook", game/z2_spec.c z2_hook -> game/z2_wide.c z2_wide_hook)
+# 16:9: SCROLL_BUFF, UNDRAW, DUMPSPRITE (layout changes), DUMP_ROW and DUMP_COL (in C), the objects' origin
+[[widescreen_site]]
+addr = 0x01B2EC
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C628
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C096
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01B458
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01B516
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C2E2
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C3C0
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C3DE
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C4C2
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C4DC
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C546
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x01C560
+kind = "game_hook"
+
+
+# the game loop's pace: SYNCRO waits for the next frame if no VBlank came since the last turn (game/z2_spec.c)
+[[widescreen_site]]
+addr = 0x0110A8
+kind = "game_hook"
+
+# cheats: right after the new game's world choice (game/z2_cheats.c)
+[[widescreen_site]]
+addr = 0x0254CA
+kind = "game_hook"
+
+# MUSIC AND FX (game/z2_sound.c): DRAW_OPTS and its text
+[[widescreen_site]]
+addr = 0x02667A
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x02669E
+kind = "game_hook"
+
+# 16:9: END_SEQ (the game is finished): 4:3 until the next stage (game/z2_wide.c)
+[[widescreen_site]]
+addr = 0x023A94
+kind = "game_hook"
+
+# 16:9: back to 4:3 at NEXT_STAGE, before the stage screen is drawn (game/z2_wide.c)
+[[widescreen_site]]
+addr = 0x024294
+kind = "game_hook"
+
+# OPTIONS screen: the INERTIA row (game/z2_options.c): up, down, join, fire, DRAW_PNTR, DRAW_OPTS rts
+[[widescreen_site]]
+addr = 0x026512
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x026564
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x026592
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x0265BC
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x026652
+kind = "game_hook"
+
+[[widescreen_site]]
+addr = 0x026734
+kind = "game_hook"
+
+# INIT_JUMP: no jump again on landing while the Jump button is still held (game/z2_controls.c)
+[[widescreen_site]]
+addr = 0x014DF2
+kind = "game_hook"
+
+# GET_READY rts: the "PLAYER n GET READY" screen stays 2 seconds (game/z2_spec.c)
+[[widescreen_site]]
+addr = 0x024A76
+kind = "game_hook"
+
+# START_DISK: a fading music is stopped before the load (game/z2_sound.c)
+[[widescreen_site]]
+addr = 0x028964
+kind = "game_hook"

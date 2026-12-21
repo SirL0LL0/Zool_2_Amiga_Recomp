@@ -1,0 +1,44 @@
+# Functions found at run time by the interpreter (game/z2_musashi.c), version aga_cc
+[functions]
+extra = [
+  0x0107BE,  # return $000000, frame 1
+  0x01F47C,  # return $0107C8, frame 1
+  0x01F4A6,  # return $01F498, frame 1
+  0x01EE1E,  # return $01F49C, frame 1
+  0x01F116,  # return $01F4A0, frame 1
+  0x01F202,  # return $01EF2A, frame 10
+  0x0285D2,  # return $028288, frame 242
+  0x028344,  # return $0281CE, frame 247
+  0x0282B4,  # return $040000, frame 247
+  0x0282D4,  # return $040000, frame 247
+  0x01BA7A,  # return $025AA8, frame 948
+  0x01C066,  # return $01BC30, frame 948
+  0x01C07E,  # return $01BB66, frame 1038
+  0x02817A,  # return $01F4CE, frame 1734
+  0x014CAE,  # return $010D8A, frame 2060
+  0x018164,  # return $01810E, frame 2060
+  0x018176,  # return $018168, frame 2060
+  0x01A6B0,  # return $019014, frame 2060
+  0x01B182,  # return $01A6B8, frame 2060
+  0x01B224,  # return $01A6F0, frame 2060
+  0x01B1A0,  # return $01A706, frame 2060
+  0x01A798,  # return $01901A, frame 2060
+  0x01A7F2,  # return $019014, frame 2060
+  0x01A808,  # return $01901A, frame 2060
+  0x01AAE8,  # return $019014, frame 2060
+  0x01AAE6,  # return $01901A, frame 2060
+  0x01B0AA,  # return $0190D0, frame 2060
+  0x01F170,  # return $01F1C0, frame 2061
+  0x01BC42,  # return $010E00, frame 2061
+  0x01BE5A,  # return $01BD34, frame 2061
+  0x01BE5C,  # return $01BD38, frame 2061
+  0x01598E,  # return $010D8A, frame 2450
+  0x015A42,  # return $0159EC, frame 2450
+  0x01AB38,  # return $019014, frame 2556
+  0x01AD68,  # return $01901A, frame 2556
+  0x015F64,  # return $010D8A, frame 2573
+  0x016072,  # return $015F68, frame 2573
+  0x0110F2,  # return $140000, frame 1735
+  0x0195F4,  # return $019014, frame 2060
+  0x01988C,  # return $019014, frame 2060
+]

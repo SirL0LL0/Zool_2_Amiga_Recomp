@@ -1,0 +1,31 @@
+# --- generated -------------------------------------------------------------
+build/
+dist/
+*.o
+*.obj
+*.exe
+__pycache__/
+*.pyc
+
+# --- game data: NEVER in the repository ------------------------------------
+# The port is a recipe: everything is read from the user's original disks
+originals/
+*.ipf
+*.adf
+*.trk
+*.cue
+*.bin
+*.iso
+*.rom
+
+# --- runtime files (settings, saves, high scores, captures) ----------------
+*.sav
+*.nv
+*_highscores.dat
+settings.ini
+impostazioni.ini
+cheats.ini
+trucchi.ini
+keybinds.ini
+*.wav
+*.bmp
